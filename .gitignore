@@ -1,0 +1,6 @@
+node_modules/
+bench/results.json
+bench/results.csv
+coverage/
+*.log
+.DS_Store
