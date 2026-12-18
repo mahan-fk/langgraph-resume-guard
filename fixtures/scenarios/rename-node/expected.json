@@ -1,0 +1,13 @@
+{
+  "scenario": "rename-node",
+  "changeKind": "rename-node",
+  "ruleId": "RG-RENAME",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": false,
+  "expectCompleted": false,
+  "expectPauseNode": "reviewer",
+  "expectReexecutions": 0,
+  "expectDivergenceContains": "checkpoint.next names a node absent from the new spec",
+  "expectEvidenceContains": "renamed to 'reviewer'"
+}

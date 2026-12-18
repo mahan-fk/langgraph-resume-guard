@@ -1,0 +1,36 @@
+{
+  "nodes": {
+    "planner": {
+      "description": "Drafts the payment plan",
+      "sideEffects": []
+    },
+    "approver": {
+      "description": "Waits for human approval",
+      "sideEffects": [],
+      "interrupts": true
+    }
+  },
+  "edges": [
+    {
+      "from": "planner",
+      "to": "approver"
+    }
+  ],
+  "stateFields": [
+    {
+      "name": "plan",
+      "type": "string"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "reducer": "append"
+    },
+    {
+      "name": "approved",
+      "type": "boolean"
+    }
+  ],
+  "startNode": "planner",
+  "endNode": "approver"
+}

@@ -1,0 +1,48 @@
+{
+  "nodes": {
+    "planner": {
+      "description": "Drafts the payment plan",
+      "sideEffects": []
+    },
+    "approver": {
+      "description": "Waits for human approval",
+      "sideEffects": [],
+      "interrupts": true
+    },
+    "emailer": {
+      "description": "Sends the confirmation email",
+      "sideEffects": [
+        {
+          "idempotencyKey": "order-email-delete-node"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "from": "planner",
+      "to": "approver"
+    },
+    {
+      "from": "approver",
+      "to": "emailer"
+    }
+  ],
+  "stateFields": [
+    {
+      "name": "plan",
+      "type": "string"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "reducer": "append"
+    },
+    {
+      "name": "approved",
+      "type": "boolean"
+    }
+  ],
+  "startNode": "planner",
+  "endNode": "emailer"
+}

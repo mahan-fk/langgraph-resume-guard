@@ -1,0 +1,13 @@
+{
+  "scenario": "approval-payment-rerun",
+  "changeKind": "rewrite-edge",
+  "ruleId": "RG-EDGE",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": true,
+  "expectCompleted": true,
+  "expectPauseNode": "approver",
+  "expectReexecutions": 1,
+  "expectDivergenceContains": null,
+  "expectEvidenceContains": "edges rewired"
+}

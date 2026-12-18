@@ -1,0 +1,13 @@
+{
+  "scenario": "move-interrupt",
+  "changeKind": "move-interrupt",
+  "ruleId": "RG-INTERRUPT-MOVE",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": true,
+  "expectCompleted": true,
+  "expectPauseNode": "charger",
+  "expectReexecutions": 0,
+  "expectDivergenceContains": null,
+  "expectEvidenceContains": "interrupt moved from 'approver' to 'charger'"
+}

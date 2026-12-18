@@ -1,0 +1,13 @@
+{
+  "scenario": "narrow-state-type",
+  "changeKind": "narrow-state-type",
+  "ruleId": "RG-STATE-TIGHTEN",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": false,
+  "expectCompleted": false,
+  "expectPauseNode": null,
+  "expectReexecutions": 0,
+  "expectDivergenceContains": "state field items declares type string but the recorded value has shape array",
+  "expectEvidenceContains": "narrowed from array to string"
+}

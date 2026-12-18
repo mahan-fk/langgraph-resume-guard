@@ -1,0 +1,48 @@
+{
+  "nodes": {
+    "planner": {
+      "description": "Drafts the payment plan",
+      "sideEffects": []
+    },
+    "approver": {
+      "description": "Waits for human approval",
+      "sideEffects": [],
+      "interrupts": true
+    },
+    "charger": {
+      "description": "Charges the payment method",
+      "sideEffects": [
+        {
+          "idempotencyKey": "order-pay-add-node-safe"
+        }
+      ]
+    }
+  },
+  "edges": [
+    {
+      "from": "planner",
+      "to": "approver"
+    },
+    {
+      "from": "approver",
+      "to": "charger"
+    }
+  ],
+  "stateFields": [
+    {
+      "name": "plan",
+      "type": "string"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "reducer": "append"
+    },
+    {
+      "name": "approved",
+      "type": "boolean"
+    }
+  ],
+  "startNode": "planner",
+  "endNode": "charger"
+}

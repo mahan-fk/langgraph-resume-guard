@@ -1,0 +1,13 @@
+{
+  "scenario": "add-early-effect",
+  "changeKind": "add-early-side-effect",
+  "ruleId": "RG-EARLY-EFFECT",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": true,
+  "expectCompleted": true,
+  "expectPauseNode": "approver",
+  "expectReexecutions": 0,
+  "expectDivergenceContains": null,
+  "expectEvidenceContains": "before the interrupt gate"
+}

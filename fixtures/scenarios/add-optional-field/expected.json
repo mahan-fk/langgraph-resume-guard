@@ -1,0 +1,13 @@
+{
+  "scenario": "add-optional-field",
+  "changeKind": "add-optional-field",
+  "ruleId": "RG-ADDITIVE",
+  "breaking": false,
+  "forcesReplay": false,
+  "expectResumed": true,
+  "expectCompleted": true,
+  "expectPauseNode": "approver",
+  "expectReexecutions": 0,
+  "expectDivergenceContains": null,
+  "expectEvidenceContains": "state field 'note' added (optional)"
+}

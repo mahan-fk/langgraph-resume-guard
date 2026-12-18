@@ -1,0 +1,13 @@
+{
+  "scenario": "remove-state-field",
+  "changeKind": "remove-state-field",
+  "ruleId": "RG-STATE-TIGHTEN",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": false,
+  "expectCompleted": false,
+  "expectPauseNode": null,
+  "expectReexecutions": 0,
+  "expectDivergenceContains": "state field items missing from new spec",
+  "expectEvidenceContains": "state field 'items' removed"
+}

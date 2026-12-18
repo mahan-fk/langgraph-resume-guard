@@ -1,0 +1,20 @@
+{
+  "threadId": "t-add-node-safe",
+  "checkpoint": {
+    "next": "approver",
+    "values": {
+      "plan": "planner",
+      "items": [
+        "planner"
+      ],
+      "approved": "planner"
+    }
+  },
+  "executionLog": [
+    {
+      "node": "planner",
+      "firedEffects": []
+    }
+  ],
+  "recordedAt": "2026-12-18T00:23:35.580Z"
+}

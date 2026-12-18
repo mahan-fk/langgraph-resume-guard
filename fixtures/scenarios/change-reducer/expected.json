@@ -1,0 +1,13 @@
+{
+  "scenario": "change-reducer",
+  "changeKind": "change-reducer",
+  "ruleId": "RG-REDUCER",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": true,
+  "expectCompleted": true,
+  "expectPauseNode": "approver",
+  "expectReexecutions": 0,
+  "expectDivergenceContains": "reducer changed for field items",
+  "expectEvidenceContains": "changed from append to lastValue"
+}

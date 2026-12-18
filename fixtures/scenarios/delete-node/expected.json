@@ -1,0 +1,13 @@
+{
+  "scenario": "delete-node",
+  "changeKind": "delete-node",
+  "ruleId": "RG-DELETE",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": true,
+  "expectCompleted": true,
+  "expectPauseNode": "approver",
+  "expectReexecutions": 0,
+  "expectDivergenceContains": "missing side effect: order-pay-delete-node",
+  "expectEvidenceContains": "would resume through 'charger'"
+}

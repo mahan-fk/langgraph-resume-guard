@@ -1,0 +1,13 @@
+{
+  "scenario": "rewrite-edge",
+  "changeKind": "rewrite-edge",
+  "ruleId": "RG-EDGE",
+  "breaking": true,
+  "forcesReplay": true,
+  "expectResumed": true,
+  "expectCompleted": true,
+  "expectPauseNode": "approver",
+  "expectReexecutions": 0,
+  "expectDivergenceContains": "missing side effect: order-pay-rewrite-edge",
+  "expectEvidenceContains": "edges rewired"
+}

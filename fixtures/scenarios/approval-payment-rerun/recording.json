@@ -1,0 +1,27 @@
+{
+  "threadId": "t-approval-payment-rerun",
+  "checkpoint": {
+    "next": "approver",
+    "values": {
+      "plan": "charger",
+      "items": [
+        "planner",
+        "charger"
+      ],
+      "approved": "charger"
+    }
+  },
+  "executionLog": [
+    {
+      "node": "planner",
+      "firedEffects": []
+    },
+    {
+      "node": "charger",
+      "firedEffects": [
+        "order-pay-approval-payment-rerun"
+      ]
+    }
+  ],
+  "recordedAt": "2026-12-18T00:23:35.621Z"
+}
