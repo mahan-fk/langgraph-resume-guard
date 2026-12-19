@@ -6,8 +6,8 @@ Pre-publication checklist. Items marked AUTHOR need a decision only the reposito
 
 - [x] `bun test`: 188 pass / 0 fail / 446 expect() calls, 7 files
 - [x] `bun run gate`: all checks green (coverage 96.7% lines / 100.0% functions, 11-scenario corpus oracle)
-- [x] Git: 5 commits, tag `v0.1.0`
-- [x] LICENSE: MIT file added at campaign packaging, `Copyright (c) 2026 Mahan` (matches the other four repositories) — AUTHOR: confirm holder name; package.json already declares MIT
+- [x] Git: 7 commits, tag `v0.1.0`, clean working tree at packaging time
+- [x] LICENSE: MIT file added at campaign packaging, `Copyright (c) 2026 Mahan` (matches the other five repositories) — holder line confirmed by the author (2026-12-19); package.json already declares MIT
 - [x] SECURITY.md, CHANGELOG.md, DECISIONS.md, LIMITATIONS.md, FAILURES.md, BENCHMARKS.md, docs/architecture.md present
 - [x] Hygiene: no markers, no emoji, no em dashes in comments (gate-enforced; keep new contributions compliant)
 
@@ -25,10 +25,12 @@ Topics (10):
 langgraph  langchain  checkpointing  human-in-the-loop  workflow-migration  agent-safety  ci  typescript  bun  developer-tools
 ```
 
-## 3. Placeholders to replace after the repo URL exists
+## 3. Repository-URL check (already applied 2026-12-19)
+
+All `[GITHUB_REPOSITORY_URL]` placeholders in this repository were replaced with `https://github.com/mahan-fk/langgraph-resume-guard`. Verify before pushing (expect no output):
 
 ```bash
-grep -rn "GITHUB_REPOSITORY_URL" README.md LINKEDIN_POST.md   # replace all with the real URL
+grep -rn "GITHUB_REPOSITORY_URL" README.md LINKEDIN_POST.md RELEASE_CHECKLIST.md   # no matches expected
 ```
 
 ## 4. After first push
@@ -37,11 +39,11 @@ grep -rn "GITHUB_REPOSITORY_URL" README.md LINKEDIN_POST.md   # replace all with
 - [ ] After the first green run, add the CI badge to the README status line:
 
 ```markdown
-[![CI](https://github.com/<owner>/langgraph-resume-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/langgraph-resume-guard/actions/workflows/ci.yml)
+[![CI](https://github.com/mahan-fk/langgraph-resume-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/mahan-fk/langgraph-resume-guard/actions/workflows/ci.yml)
 ```
 
 - [ ] Verify the workflow filename in the Actions URL before pasting.
-- [ ] Optional npm publish (AUTHOR decision; README currently says install from source).
+- [ ] Optional npm publish (deferred by the author, 2026-12-19; README keeps the install-from-source instruction).
 
 ## 5. Release v0.1.0
 
@@ -63,14 +65,14 @@ First tagged release.
 ## 6. Security and hygiene
 
 - [x] SECURITY.md present (trust model: recorded data is untrusted input; replay never touches the network)
-- [ ] Run `git log -p | grep -iE "api[_-]?key|secret|token" | head` once before pushing (expected: no hits; `idempotencyKey` is a spec vocabulary term, not a credential)
+- [ ] Run `git log -p | grep -iE "api[_-]?key|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|github_pat_|sk-[A-Za-z0-9]{20}|PRIVATE KEY|Bearer [A-Za-z0-9._-]{20}" | head` once before pushing (expected: no hits; `idempotencyKey` is a spec vocabulary term, not a credential)
 - [x] .gitignore excludes node_modules; no local paths in committed files
 - [x] Actions permissions: read-only contents; no secrets required (verified in ci.yml)
 
 ## 7. Manual verification (fresh clone)
 
 ```bash
-git clone <repo> && cd langgraph-resume-guard
+git clone https://github.com/mahan-fk/langgraph-resume-guard && cd langgraph-resume-guard
 bun install
 bun test                                                        # expect: 188 pass, 0 fail
 bun run gate                                                    # expect: GATE PASSED
@@ -84,4 +86,4 @@ Then open the README on github.com and check: the Mermaid pipeline renders, the 
 
 ## 8. LinkedIn launch
 
-This repository is post #4 in the campaign order (see the campaign PUBLICATION_PLAN). The final post is `LINKEDIN_POST.md` in this repo; replace `[GITHUB_REPOSITORY_URL]`, do one human editorial pass, attach the evidence-matrix chart crop as described in the post's posting notes, and keep the two reserved reply facts (the Soba Labs Python measurement with the JS/Python caveat; the official deploy-applies-to-all-threads semantics) for comments.
+This repository is post #4 in the campaign order (see the campaign PUBLICATION_PLAN). The final post is `LINKEDIN_POST.md` in this repo (the repository URL is already in the post body); do one human editorial pass, attach the evidence-matrix chart crop as described in the post's posting notes, and keep the two reserved reply facts (the Soba Labs Python measurement with the JS/Python caveat; the official deploy-applies-to-all-threads semantics) for comments.

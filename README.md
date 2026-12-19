@@ -19,7 +19,7 @@ BREAKING RG-RENAME rename-node: node 'approver' renamed to 'reviewer'; paused th
 Requires [Bun](https://bun.sh) (measured on 1.3.14). `@langchain/langgraph` 1.8.1 and `commander` 15.1.0 are regular dependencies; there is no npm package yet.
 
 ```bash
-git clone [GITHUB_REPOSITORY_URL]
+git clone https://github.com/mahan-fk/langgraph-resume-guard
 cd langgraph-resume-guard
 bun install
 ```
@@ -260,7 +260,7 @@ v0.1.0, tagged, pre-release. 188 tests / 0 failures / 7 files, release gate gree
 
 ## Contributing
 
-Issues and PRs at [GITHUB_REPOSITORY_URL]. Run `bun run gate` before pushing; it runs lint, strict types, the suite, coverage, CLI acceptance, the corpus oracle, the chart and the hygiene scan. If you add a scenario, add it through `scripts/gen-fixtures.ts` so the recording is a real capture and the oracle is self-asserted, not hand-authored.
+Issues and PRs at https://github.com/mahan-fk/langgraph-resume-guard. Run `bun run gate` before pushing; it runs lint, strict types, the suite, coverage, CLI acceptance, the corpus oracle, the chart and the hygiene scan. If you add a scenario, add it through `scripts/gen-fixtures.ts` so the recording is a real capture and the oracle is self-asserted, not hand-authored.
 
 ## Further documentation
 
